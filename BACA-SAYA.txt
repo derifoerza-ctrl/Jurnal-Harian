@@ -1,0 +1,56 @@
+JURNAL KEGIATAN HARIAN GTK - SMKN PP Padang Mengatas (versi 2)
+
+INSTALASI BARU (XAMPP)
+1. Salin folder ini ke C:\xampp\htdocs\jurnal
+2. Jalankan Apache & MySQL di XAMPP Control Panel
+3. Buka http://localhost/phpmyadmin -> Import -> pilih database.sql
+4. Buka http://localhost/jurnal
+5. Login: admin / admin123. Anda WAJIB membuat password baru (min. 8 karakter) saat login pertama.
+6. Menu Pengaturan: isi nama sekolah, kop, nama & NIP Kepala Sekolah, target jam, dan hari libur.
+7. Menu Pengguna: tambah akun satu per satu atau impor dari CSV (templat tersedia di halaman itu).
+
+UPGRADE DARI VERSI SEBELUMNYA
+1. Cadangkan dulu database jurnal_gtk (phpMyAdmin -> Export).
+2. Timpa semua file di folder jurnal dengan isi zip ini. Bila Anda punya config.local.php, file itu aman (tidak ada di zip).
+   Bila dulu Anda mengubah config.php untuk user database khusus, pindahkan pengaturannya ke config.local.php (lihat config.local.contoh.php).
+3. phpMyAdmin -> pilih database jurnal_gtk -> Import -> migrasi.sql (aman diulang).
+   PERHATIAN: migrasi ini MENGHAPUS kolom paraf lama (fitur paraf sudah dihilangkan).
+4. Buka menu Pengaturan, atur Jam mulai/selesai kerja, lalu Simpan sekali (ini menyamakan jam semua jurnal lama).
+5. Tekan Ctrl+F5 di browser. Semua pengguna perlu login ulang (nama sesi berubah).
+
+PERUBAHAN DI VERSI 2
+- Fitur paraf DIHAPUS (tombol, kunci jurnal, kolom paraf di cetak/rekap/dashboard).
+- Atasan = hak akses lihat saja: melihat semua jurnal, rekap, cetak. Tidak bisa mengubah data.
+- Jurnal: pagination (25 per halaman), pencarian, filter kategori, ekspor CSV, tombol Salin kegiatan.
+- Kategori kegiatan (Mengajar, Perencanaan & Administrasi, dst.) + grafik komposisi jam per kategori.
+- Dashboard admin/atasan kini menghitung hanya GTK aktif; kepatuhan = hari terisi / hari kerja.
+  (Jurnal milik admin/atasan tetap bisa dilihat di menu Jurnal dan Rekap, tapi tidak masuk angka dashboard.)
+- Hari kerja memperhitungkan hari libur (Pengaturan) dan pilihan 5/6 hari kerja. Target jam per hari bisa diatur.
+- Kunci Periode (Pengaturan): bulan terkunci tidak bisa diubah GTK. Opsi batas ubah mundur (hari).
+- Pengguna: nonaktifkan (arsip jurnal aman), hapus hanya jika belum punya jurnal, impor CSV.
+- Riwayat Perubahan (admin): mencatat ubah/hapus jurnal, perubahan pengguna dan pengaturan.
+- Rekap: kolom kepatuhan, total, dan ekspor CSV (titik koma, terbaca di Excel Indonesia).
+- Cetak: kop surat dari Pengaturan, tanggal tanda tangan bisa dipilih, total jam periode.
+- Keamanan: password minimal 8 karakter, batas login tidak lagi mengunci satu sekolah sekaligus,
+  sesi berakhir setelah 2 jam tidak aktif, header CSP/HSTS, display_errors dimatikan, nama sesi khusus.
+- CSS bernomor versi otomatis (tidak perlu Ctrl+F5 lagi setelah upgrade berikutnya).
+
+HAK AKSES
+- GTK    : mengisi, mengubah, menghapus jurnal sendiri (selama periode belum dikunci), mencetak jurnal sendiri.
+- Atasan : melihat semua jurnal, rekap, cetak. Tidak bisa mengubah data.
+- Admin  : semua fitur + kelola pengguna, pengaturan, kunci periode, riwayat. Perubahan admin tercatat.
+
+KEAMANAN DATABASE (disarankan)
+- Bawaan XAMPP memakai user root tanpa password. Jika dipasang di jaringan sekolah:
+  1) jalankan buat-user-db.sql di phpMyAdmin (ganti password di dalamnya),
+  2) salin config.local.contoh.php menjadi config.local.php dan isi password yang sama.
+- Pastikan MySQL dan phpMyAdmin tidak dapat diakses dari komputer lain. Aktifkan HTTPS jika lewat internet.
+- .htaccess hanya berlaku di Apache. Jika memakai Nginx, blokir akses ke file .sql/.txt dan config.local.php di konfigurasi server.
+
+JAM KERJA
+- Jam mulai & selesai jurnal diatur admin di Pengaturan. Guru tidak bisa mengubahnya. Bila admin mengubahnya, jam semua jurnal ikut berubah.
+- Total jam = jumlah hari terisi x lama jam kerja.
+
+CATATAN
+- Password awal pengguna baru atau hasil impor CSV: 123456 (wajib diganti saat login pertama).
+- Izin/sakit per pegawai belum ada; gunakan kolom Keterangan atau daftarkan hari tersebut di jurnal sesuai kebijakan sekolah.

@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "\.(sql|txt|md|bak|log|zip)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^config\.local(\.contoh)?\.php$">
+  Require all denied
+</FilesMatch>
